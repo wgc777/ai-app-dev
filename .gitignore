@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 密钥（最重要，别删）
+.env
+.env.*
+!.env.example
+
+# 数据与产物
+data/
+*.db
+*.sqlite3
+*.log
+.chroma/
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
