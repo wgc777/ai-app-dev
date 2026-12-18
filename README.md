@@ -16,6 +16,16 @@ uvicorn app.main:app --reload --port 8000
 
 打开 http://127.0.0.1:8000/docs 看接口文档。
 
+## 命令行多轮聊天（W1）
+
+双击根目录 `chat.cmd`，或在已激活环境的终端里：
+
+```powershell
+python scripts/chat_cli.py
+```
+
+输入内容回车发送，`exit` / `quit` / `Ctrl+C` 退出。历史自动累积，只保留最近 20 轮。
+
 ## 配密钥
 
 复制 `.env.example` 为 `.env`，填入 Key。`.env` 已在 `.gitignore` 中，不会被提交。

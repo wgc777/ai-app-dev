@@ -7,6 +7,9 @@ from openai import OpenAI
 from .config import get_settings
 
 MOCK_REPLY = "（当前未配置 API Key，这是 mock 回复。填好 .env 后会自动切换成真实模型。）"
+DEFAULT_SYSTEM = "你是一个简洁、准确的中文助手。"
+
+Message = dict[str, str]
 
 
 def _client_and_model() -> tuple[OpenAI | None, str]:
@@ -18,22 +21,33 @@ def _client_and_model() -> tuple[OpenAI | None, str]:
     return None, ""
 
 
-def chat(prompt: str, system: str = "你是一个简洁、准确的中文助手。") -> str:
+def chat_messages(messages: list[Message], temperature: float = 0.7) -> str:
+    """发一整串对话消息，返回模型的回复文本。
+
+    messages 形如 [{"role": "system"|"user"|"assistant", "content": "..."}]。
+    多轮对话就是把历史消息全部带上，模型本身不记忆。
+    """
     client, model = _client_and_model()
     if client is None:
         return MOCK_REPLY
     resp = client.chat.completions.create(
         model=model,
-        messages=[
-            {"role": "system", "content": system},
-            {"role": "user", "content": prompt},
-        ],
-        temperature=0.7,
+        messages=messages,
+        temperature=temperature,
     )
     return resp.choices[0].message.content or ""
 
 
-def chat_stream(prompt: str, system: str = "你是一个简洁、准确的中文助手。") -> Iterator[str]:
+def chat(prompt: str, system: str = DEFAULT_SYSTEM) -> str:
+    return chat_messages(
+        [
+            {"role": "system", "content": system},
+            {"role": "user", "content": prompt},
+        ]
+    )
+
+
+def chat_stream(prompt: str, system: str = DEFAULT_SYSTEM) -> Iterator[str]:
     client, model = _client_and_model()
     if client is None:
         yield MOCK_REPLY
