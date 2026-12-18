@@ -1,4 +1,4 @@
-"""冒烟测试：验证 .env 里的 Key 能不能真的调通。
+r"""冒烟测试：验证 .env 里的 Key 能不能真的调通。
 
 用法：
     .\.venv\Scripts\python.exe scripts\smoke_test.py
