@@ -18,7 +18,8 @@ data/
 .chroma/
 
 # 编辑器
-.vscode/
+.vscode/*
+!.vscode/settings.json
 .idea/
 .DS_Store
 
